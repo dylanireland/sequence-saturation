@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07353](https://hexagonmath.org/2612.07353).
 
 Write a row of numbers that avoids a forbidden pattern, and stop when no further number can be put in
 anywhere. How short can such a full row be? In 2024 Anand, J. Geneson, S. Kaustav and S.-F. Tsai conjectured
