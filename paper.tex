@@ -1,0 +1,304 @@
+% The saturation function of every forbidden sequence is bounded or linear. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The saturation function of every forbidden sequence is bounded or linear}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Ex}{\operatorname{Ex}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Sequence saturation is bounded or linear]{The saturation function of every forbidden sequence is bounded or linear}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05D99, 68R15, 05A05}
+\keywords{sequence saturation, generalized Davenport-Schinzel sequence, saturation function, formation width}
+
+\begin{document}
+
+\begin{abstract}
+Let $u$ be a sequence with $r$ different letters. The saturation function $\mathrm{Sat}(n,u)$ is the least length of a
+sequence over $n$ letters in which any $r$ consecutive letters are different, which has no subsequence isomorphic to
+$u$, and which loses one of these two properties whenever a letter is inserted. Anand, Geneson, Kaustav and Tsai proved
+that $\mathrm{Sat}(n,u)$ is bounded or at least $n$ for all $n$, and conjectured that it is always $O(1)$ or
+$\Theta(n)$. The missing bound $\mathrm{Sat}(n,u)=O(n)$, which Kanungo stated as a conjecture of its own, was known for
+sequences with two letters and for some other families. We prove it for every $u$, with an explicit constant. We start
+from increasing and decreasing lists of almost all letters, as many of them as are possible without a copy of $u$. An
+argument of Klazar, based on the theorem of Erd\H{o}s and Szekeres, shows that every sequence without $u$ that arises
+from this start by insertions has linear length.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Saturated sequences}
+
+Two sequences are \emph{isomorphic} if a one-to-one renaming of the letters turns one into the other. A sequence $s$
+\emph{contains} $u$ if some subsequence of $s$, not necessarily of consecutive letters, is isomorphic to $u$. Such a
+subsequence is a \emph{copy} of $u$. If there is none, then $s$ \emph{avoids} $u$. A sequence is \emph{$r$-sparse} if
+equal letters in it are at distance at least $r$, so that any $r$ consecutive letters are different.
+
+Throughout, $u$ is a sequence of length $m\ge1$ with exactly $r$ different letters. An $r$-sparse sequence $s$ over the
+alphabet $[n]=\{1,2,\dots,n\}$ that avoids $u$ is \emph{$u$-saturated} if every insertion of a letter of $[n]$ into $s$, at
+any place and also at the two ends, gives a sequence that is not $r$-sparse or contains $u$. Not every letter of $[n]$ has
+to occur in $s$. Let $\Sat(n,u)$ be the least length of a $u$-saturated sequence over $[n]$, and $\Ex(n,u)$ the greatest
+length of an $r$-sparse sequence over $[n]$ that avoids $u$. A longest such sequence is saturated, so
+$\Sat(n,u)\le\Ex(n,u)$.
+
+The function $\Ex$ belongs to the theory of generalized Davenport-Schinzel sequences \cite{KlazarSurvey}. It often grows
+faster than linearly, for example for $u=ababa$. The function $\Sat$ was introduced by Anand, Geneson, Kaustav and Tsai
+\cite{AGKT}, who write $\mathrm{Sat}(u,n)$ and call the following perhaps the biggest remaining open problem about it.
+
+\begin{conjecture}[Anand, Geneson, Kaustav and Tsai {\cite[Conjecture 5.1]{AGKT}}]\label{conj:main}
+For every sequence $u$, either $\Sat(n,u)=\Theta(n)$ or $\Sat(n,u)=O(1)$.
+\end{conjecture}
+
+One half is known: either $\Sat(n,u)\ge n$ for all $n$, or $\Sat(n,u)=O(1)$ \cite[Lemma 3.9]{AGKT}. So the conjecture is
+equivalent to $\Sat(n,u)=O(n)$ for every $u$, and this is Conjecture 1 of Kanungo \cite{Kanungo}.
+
+\subsection{What was known}
+
+Since $\Sat(n,u)\le\Ex(n,u)$, the linear bound holds if $\Ex(n,u)=O(n)$. With a theorem of Klazar and Valtr \cite{KV}
+this gives the case $u=a_1a_2\cdots a_k\cdots a_2a_1$ \cite[Corollary 3.6]{AGKT}. The same paper has the bound
+$\Sat(n,u)\le2mn$ for $r=2$ (Corollary 3.13), a linear bound for the powers $(a_1a_2\cdots a_k)^l$ (Lemma 3.4), and
+$\Sat(n,u')<\Sat(n,u)+rn$ if $u'$ is $u$ followed by one more copy of its last letter (Theorem 3.12). Kanungo
+\cite[Theorem 1]{Kanungo} added the sequences $abcabc\cdots$, the sequences $aa\cdots bb$ that are not a concatenation of two
+sequences without a common letter, and a class of further sequences with three letters.
+
+For graphs the linear bound is a theorem of K\'aszonyi and Tuza \cite{KT}, and for $0$-$1$ matrices Fulek and Keszegh
+proved the dichotomy \cite[Theorem 1.3]{FK}. For oriented graphs both are false \cite[Theorem 1.10]{BK}.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Let $u$ be a sequence of length $m$ with exactly $r$ different letters. Then
+\[
+  \Sat(n,u)\le C\,n\quad\text{for all }n\ge1,\qquad\text{where }C=(2rm+r^4)^{r+2}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Conjecture~\ref{conj:main} is true. For every $u$, either $\Sat(n,u)$ is bounded, or $n\le\Sat(n,u)\le Cn$ for all
+$n\ge1$.
+\end{corollary}
+
+\begin{proof}
+The lower bound is \cite[Lemma 3.9]{AGKT}: if $\Sat(n_0,u)<n_0$ for some $n_0$, then a shortest $u$-saturated sequence
+over $[n_0]$ misses some $y\in[n_0]$. For $n>n_0$ it is also $u$-saturated over $[n]$, because inserting a letter
+$x\notin[n_0]$ has, up to renaming, the same effect as inserting $y$ at the same place. So $\Sat(n,u)<n_0$ for all $n\ge n_0$.
+\end{proof}
+
+For example, $\Sat(n,u)=\Theta(n)$ if $u$ has length at least $3$ and fewer than three letters that occur only once, by
+\cite[Corollary 3.16]{AGKT}. We have not tried to make $C$ small. For $r=2$ the bound $2mn$ is much better.
+
+\subsection{The idea}
+
+We start from an object that avoids the forbidden one and is so rich that not much can be added to it. This idea is known
+from other saturation problems. K\'aszonyi and Tuza \cite{KT} use a graph in which a fixed number of vertices is joined to
+all others, see \cite[Section 1]{CFFS}, and Fulek and Keszegh \cite{FK} use a matrix in which a fixed number of rows and
+columns is filled with ones. Our start consists of increasing and decreasing lists of almost all letters, as many of them
+as are possible without a copy of $u$. Their number is one less than the formation width of $u$, which Geneson, Prasad
+and Tidor \cite{Formations} introduced to bound $\Ex(n,u)$. That not much can be added follows from an argument with
+which Klazar proved $\Ex(n,u)=O(n)$ for $u=a_1\cdots a_ra_1\cdots a_r$ \cite[Example 5]{KlazarSurvey}: cut the sequence
+into pieces and apply the theorem of Erd\H{o}s and Szekeres \cite{ES} twice. What is new is the choice of the start.
+
+\section{Proof of the theorem}
+
+The following rough bound is due to Klazar \cite[Lemma 1.1]{Klazar}.
+
+\begin{lemma}\label{lem:finite}
+We have $\Ex(k,u)\le rmk^r$ for all $k\ge1$.
+\end{lemma}
+
+\begin{proof}
+Cut an $r$-sparse sequence over $[k]$ that avoids $u$ into pieces of $r$ consecutive letters and a rest of length at most
+$r-1$. Every piece has $r$ different letters. If $m$ pieces had the same set of letters, the sequence would contain $u$:
+write $u$ with these letters and take its $i$th letter from the $i$th of these pieces. So there are at most $(m-1)k^r$
+pieces, and the length is at most $r(m-1)k^r+r-1\le rmk^r$.
+\end{proof}
+
+\subsection{Good words}
+
+For a finite set $X$ of integers let $I(X)$ be the list of its elements in increasing order, and $D(X)$ the list in
+decreasing order. For a word $T=T_1T_2\cdots T_l$ with letters $I$ and $D$ let $T(X)=T_1(X)\,T_2(X)\cdots T_l(X)$. For
+example, $T=ID$ and $X=\{1,2,3\}$ give $1\,2\,3\,3\,2\,1$. If $Y\subseteq X$, then the elements of $Y$ form the subsequence
+$T(Y)$ of $T(X)$. If $|X|=|Y|$, then $T(X)$ and $T(Y)$ are isomorphic. Since a copy of $u$ has exactly $r$ different
+letters, $T(X)$ contains $u$ either for all finite sets $X$ with at least $r$ elements or for no finite set $X$. We call
+$T$ \emph{bad} in the first case and \emph{good} in the second.
+
+Every word of length at least $m$ is bad, because we can take the $i$th letter of $u$ from the $i$th list. The empty
+word is good. Let $t$ be the greatest length of a good word. Then $0\le t\le m-1$, and all words of length $t+1$ are bad.
+In other words, $t+1$ is the formation width of $u$ \cite[Corollary 12]{Formations}. We fix a good word
+$T=T_1T_2\cdots T_t$ of length $t$.
+
+\subsection{The start and its completion}
+
+If $t=0$, then the word $I$ is bad, so the list $1\,2\cdots r$ contains $u$, and all letters of $u$ are different. Then
+every $r$-sparse sequence of length at least $r$ contains $u$, and $\Sat(n,u)\le r-1\le Cn$. From now on let $t\ge1$. We put
+$R=2(t-1)r+(r-1)^4+1$ and $N=2rm+r^4$, so that $C=N^{r+2}$. Since $r\le(r-1)^4+1\le r^4$, we have $(2t-1)r\le R\le N$. If
+$n<(2t-1)r$, then $\Sat(n,u)\le\Ex(n,u)\le\Ex(R,u)\le rmN^r\le Cn$ by Lemma~\ref{lem:finite}. So let $n\ge(2t-1)r$. For
+$1\le i\le t$ let
+\[
+  X_i=\{(i-1)r+1,\,\dots,\,n-(i-1)r\},\qquad\text{and let}\qquad s_0=T_1(X_1)\,T_2(X_2)\cdots T_t(X_t).
+\]
+Thus $X_1=[n]$, we get $X_{i+1}$ from $X_i$ by removing the $r$ smallest and the $r$ greatest elements, and $X_t$ has
+$n-2(t-1)r\ge r$ elements. For example, if $u=abcacbc$, then $t=3$, the word $IDI$ is good, and $s_0$ consists of
+the lists $1,2,\dots,n$ and $n-3,n-4,\dots,4$ and $7,8,\dots,n-6$.
+
+The sequence $s_0$ avoids $u$, because it is a subsequence of $T([n])$. It is also $r$-sparse: let $x$ occur in
+$T_i(X_i)$ and in $T_j(X_j)$, where $i<j$. The last $r$ letters of $T_i(X_i)$ are the $r$ greatest or the $r$ smallest
+elements of $X_i$. They are not in $X_{i+1}$, which contains $X_j$. So $x$ is not one of them, and they stand between the
+two occurrences of $x$.
+
+Now insert letters of $[n]$ into $s_0$, one after the other and at any places, so that the sequence stays $r$-sparse and
+avoids $u$, until no such insertion is possible. This comes to an end, because the length never exceeds $\Ex(n,u)$. The
+last sequence $s$ is $u$-saturated, and $s_0$ is a subsequence of $s$. It remains to show that $s$ is short.
+
+\begin{proposition}\label{prop:length}
+Let $t\ge1$ and $n\ge(2t-1)r$. If an $r$-sparse sequence $s$ over $[n]$ avoids $u$ and has $s_0$ as a subsequence, then its
+length is at most $t(n+1)\Ex(R,u)$.
+\end{proposition}
+
+\begin{proof}
+Cut $s$ into $t$ consecutive parts $J_1,J_2,\dots,J_t$ so that $T_i(X_i)$ is a subsequence of $J_i$ for every $i$. We fix
+$i$ and show that $J_i$ has length at most $(n+1)\Ex(R,u)$. Cut $J_i$ from left to right into blocks $B_1,B_2,\dots,B_q$,
+each as short as possible with exactly $R$ different letters, and a rest with fewer than $R$ different letters. We claim
+that every block $B_k$ contains a letter that does not occur in $J_i$ after $B_k$.
+
+Suppose that this is false for $B_k$. Let $P$ be the list of the $R$ letters of $B_k$ in the order of their first
+occurrences in $B_k$, and let $Q$ be the list of the same letters in the order of their first occurrences in $J_i$ after
+$B_k$. Then $PQ$ is a subsequence of $J_i$. At most $2(t-1)r$ of these letters are not in $X_t$, so at least $(r-1)^4+1$ are
+in $X_t$. By the theorem of Erd\H{o}s and Szekeres \cite{ES}, every list of $(a-1)^2+1$ different numbers has a monotone
+subsequence with $a$ numbers. We apply it with $a=(r-1)^2+1$ to those letters of $P$ that are in $X_t$, and then with $a=r$
+to the letters that we have found, in the order of $Q$. This gives a set $Z\subseteq X_t$ of $r$ letters that stand in
+monotone order in $P$ and also in $Q$. So there are $V,W\in\{I,D\}$ such that $V(Z)\,W(Z)$ is a subsequence of $PQ$. Since
+$Z\subseteq X_j$ for all $j$, the sequence
+\[
+  T_1(Z)\cdots T_{i-1}(Z)\;V(Z)\,W(Z)\;T_{i+1}(Z)\cdots T_t(Z)
+\]
+is a subsequence of $s$. It belongs to a word of length $t+1$, and this word is bad. So $s$ contains $u$, a contradiction.
+This proves the claim.
+
+Choose a letter as in the claim for every block. The letter of a later block occurs after $B_k$, the letter of $B_k$ does
+not. So these $q$ letters are different, and $q\le n$. Hence $J_i$ consists of at most $n+1$ pieces, the blocks and the
+rest. Every piece consists of consecutive letters of $s$, at most $R$ of them different. So it is $r$-sparse and avoids
+$u$, and its length is at most $\Ex(R,u)$.
+\end{proof}
+
+Proposition~\ref{prop:length} and Lemma~\ref{lem:finite} complete the proof of Theorem~\ref{thm:main}: since $t\le m$ and
+$2rm^2\le N^2$,
+\[
+  \Sat(n,u)\le t(n+1)\Ex(R,u)\le m\cdot2n\cdot rmN^r\le N^{r+2}\,n=Cn .
+\]
+
+\section{Remarks}
+
+\begin{remark}\label{rem:order}
+The order of the insertions does not matter. Algorithm 1 of \cite{Kanungo} always inserts the smallest possible letter at
+the leftmost possible place. If it starts from $s_0$, it ends with a sequence of linear length. Conjecture 2 of
+\cite{Kanungo} says that this is also true for its original start $1\,2\cdots(r-1)$. We do not prove that.
+\end{remark}
+
+\begin{remark}\label{rem:versions}
+In Section 2 of \cite{Kanungo} letters are inserted only between two consecutive letters of $s$. Taken literally, this
+asks for less, so the least length can only become smaller, and Theorem~\ref{thm:main} holds for this version too.
+\end{remark}
+
+\begin{remark}\label{rem:families}
+The dichotomy also holds for families. Here the $r$-sparse sequences have to avoid all members of a set $F$ of sequences,
+and we assume that some $v\in F$ has at most $r$ different letters. Now a word $T$ is good if $T(X)$ avoids $F$ for every
+finite set $X$, and in Lemma~\ref{lem:finite} the length of $v$ replaces $m$. If $t=0$, then some list $1\,2\cdots k$
+contains a member of $F$, so the sequences that avoid $F$ have fewer than $k$ different letters, and the least length is
+bounded. If $t\ge1$, then there is a $p$ such that $W(Z)$ contains a member of $F$ for each of the finitely many words $W$
+of length $t+1$ and all sets $Z$ with $p$ elements. We use such sets $Z$ and put $(p-1)^4+1$ in place of $(r-1)^4+1$. The
+rest of the proof does not change.
+\end{remark}
+
+\section{Programs}
+
+Two Python programs without shared code accompany this paper as ancillary files. The proof does not use them. The first
+one, \file{verify.py}, knows only the definitions. For all $70$ sequences $u$ of length at most $5$ with a repeated letter,
+up to renaming, it completes $s_0$ for two values of $n$ and confirms by trying all insertions that the result is
+saturated. It also tests $26$ longer sequences from the file \file{examples.json}. The second one, \file{second\_check.py},
+compares $\Sat$, $\Ex$ and $t$ with known values and tests the steps of the proof of Proposition~\ref{prop:length} for $12$
+sequences $u$ of length up to $8$ with $n\le48$, and for some families.
+
+\section{Open questions}
+
+Which $u$ have a bounded saturation function \cite[Section 5]{AGKT}? All $u$ without repeated letters do. Any other such
+$u$ has at least three letters that occur only once, as we have seen, and we do not know whether there is one.
+
+How does the best constant depend on $u$? Is there for every $r$ a number $c_r$ such that $\Sat(n,u)\le c_rmn$ for all $u$
+with $r$ different letters, as there is for $r\le2$? Our $C$ is a polynomial of degree $r+2$ in $m$.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AGKT}
+Anand, J. Geneson, S. Kaustav, and S.-F. Tsai, Sequence saturation, \emph{Discrete Appl. Math.} \textbf{360} (2025),
+382-393. \href{https://arxiv.org/abs/2405.06202v2}{arXiv:2405.06202v2}.
+
+\bibitem{BK}
+V. Bo\v{s}kovi\'c and B. Keszegh, Saturation and semisaturation of oriented graphs, preprint, 13 October 2026.
+\href{https://arxiv.org/abs/2610.18600v1}{arXiv:2610.18600v1}.
+
+\bibitem{CFFS}
+B. L. Currie, J. R. Faudree, R. J. Faudree, and J. R. Schmitt, A survey of minimum saturated graphs, \emph{Electron. J.
+Combin.}, Dynamic Survey DS19, second edition, 2021. \href{https://doi.org/10.37236/41}{doi:10.37236/41}.
+
+\bibitem{ES}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry, \emph{Compositio Math.} \textbf{2} (1935), 463-470.
+\href{http://www.numdam.org/item/CM_1935__2__463_0/}{Numdam}.
+
+\bibitem{FK}
+R. Fulek and B. Keszegh, Saturation problems about forbidden 0-1 submatrices, \emph{SIAM J. Discrete Math.} \textbf{35}
+(2021), 1964-1977. \href{https://arxiv.org/abs/2010.08256v2}{arXiv:2010.08256v2}.
+
+\bibitem{Formations}
+J. Geneson, R. Prasad, and J. Tidor, Bounding sequence extremal functions with formations, \emph{Electron. J. Combin.}
+\textbf{21} (2014), no. 3, P3.24. \href{https://arxiv.org/abs/1308.3810v3}{arXiv:1308.3810v3}.
+
+\bibitem{Kanungo}
+S. Kanungo, Upper bounds for sequence saturation, preprint, 19 December 2025.
+\href{https://arxiv.org/abs/2512.17683v1}{arXiv:2512.17683v1}.
+
+\bibitem{KT}
+L. K\'aszonyi and Zs. Tuza, Saturated graphs with minimal number of edges, \emph{J. Graph Theory} \textbf{10} (1986),
+203-210. \href{https://doi.org/10.1002/jgt.3190100209}{doi:10.1002/jgt.3190100209}.
+
+\bibitem{Klazar}
+M. Klazar, A general upper bound in extremal theory of sequences, \emph{Comment. Math. Univ. Carolin.} \textbf{33}
+(1992), 737-746. \href{https://dml.cz/handle/10338.dmlcz/118546}{dml.cz/handle/10338.dmlcz/118546}.
+
+\bibitem{KlazarSurvey}
+M. Klazar, Generalized Davenport-Schinzel sequences: results, problems, and applications, \emph{Integers} \textbf{2}
+(2002), A11. \url{https://kam.mff.cuni.cz/~klazar/DSsurv1.pdf}.
+
+\bibitem{KV}
+M. Klazar and P. Valtr, Generalized Davenport-Schinzel sequences, \emph{Combinatorica} \textbf{14} (1994), 463-476.
+\href{https://doi.org/10.1007/BF01302967}{doi:10.1007/BF01302967}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The saturation function of every forbidden sequence is bounded or linear"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Anand, Geneson, Kaustav and Tsai conjectured that the saturation function Sat(n,u) of every forbidden
+  sequence u is O(1) or of order n. Kanungo stated the missing part as the conjecture that Sat(n,u) is O(n)
+  for every u. This repository has a paper that proves both, two programs that check the construction and the
+  steps of the proof on small cases, and a file with saturated sequences. Not peer reviewed. The programs are
+  under the MIT License. The paper, the text and the data are under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0).
+keywords:
+  - sequence saturation
+  - generalized Davenport-Schinzel sequence
+  - saturation function
+  - formation width
