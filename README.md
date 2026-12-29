@@ -65,7 +65,7 @@ The second program shares no code with the first one and also takes less than a 
     python3 second_check.py
 
 It works in another way, compares its numbers with results from the literature, and follows the steps of the
-proof on longer rows. Both programs run on GitHub after every change. They cover only examples and small
+proof on longer rows. They cover only examples and small
 cases. That the theorem holds for every pattern and every n rests on the proof, which does not use them.
 
 ## Earlier work
